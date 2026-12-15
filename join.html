@@ -1,27 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-page="join">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Join the Challenge | Professional Option Selling</title>
-    <link rel="icon" href="favicon.ico" sizes="32x32">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="theme-color" content="#05070b">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Pro Options">
-    <meta property="og:title" content="Apply Now | Pro Options Selling">
-    <meta property="og:description" content="Apply for a Pro Options course: Stock Market Basics, Intraday Option Selling or Positional Option Selling.">
-    <meta property="og:url" content="https://prooptionseller.com/join">
-    <meta property="og:image" content="https://prooptionseller.com/og-image.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Apply Now | Pro Options Selling">
-    <meta name="twitter:description" content="Apply for a Pro Options course: Stock Market Basics, Intraday Option Selling or Positional Option Selling.">
-    <meta name="twitter:image" content="https://prooptionseller.com/og-image.jpg">
     <meta name="description" content="Apply for the 12-Day Option Selling Business Program.">
 
     <!-- Google Fonts -->
@@ -35,9 +18,7 @@
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css?v=12">
-    <link rel="stylesheet" href="premium.css?v=6">
-    <link rel="stylesheet" href="theme-light.css?v=11">
+    <link rel="stylesheet" href="styles.css?v=5">
 
     <!-- Preloader Critical CSS -->
     <style>
@@ -614,13 +595,8 @@
             <a href="/" class="logo">
                 <i class='bx bx-line-chart'></i> Pro<span>Options</span>
             </a>
-            <div class="header-actions">
-                <div class="header-cta">
-                    <a href="/" class="btn btn-outline btn-small">Back Home</a>
-                </div>
-                <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
-                    <i class='bx bx-sun'></i>
-                </button>
+            <div class="header-cta">
+                <a href="/" class="btn btn-outline btn-small">Back Home</a>
             </div>
         </div>
     </header>
@@ -677,17 +653,6 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="next-steps">
-                            <h4 class="next-steps-title">What happens after you apply</h4>
-                            <ol>
-                                <li><span>1</span><div><strong>Submit your application</strong><p>Takes less than a
-                                            minute. You get a confirmation email right away.</p></div></li>
-                                <li><span>2</span><div><strong>We contact you on WhatsApp</strong><p>A senior trader
-                                            reaches out within 24 hours to understand your goals.</p></div></li>
-                                <li><span>3</span><div><strong>Pick your plan &amp; start</strong><p>Choose Basic or
-                                            Premium and join the live classes on Google Meet.</p></div></li>
-                            </ol>
-                        </div>
                     </div>
 
                     <!-- Right Column: The Form -->
@@ -698,18 +663,6 @@
                                 to review your requirements.</p>
 
                             <form id="joinForm">
-                                <div class="form-group">
-                                    <label for="course" class="form-label">Course</label>
-                                    <select id="course" class="form-control" required
-                                        style="appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 1rem top 50%; background-size: 0.65rem auto;">
-                                        <option value="" disabled selected>Select a course</option>
-                                        <option value="basics">Stock Market Basics Course</option>
-                                        <option value="intraday">Intraday Option Selling Course</option>
-                                        <option value="positional">Positional Option Selling Course</option>
-                                        <option value="undecided">Not sure yet, help me choose</option>
-                                    </select>
-                                    <div class="course-summary" id="courseSummary" hidden></div>
-                                </div>
                                 <div class="form-group">
                                     <label for="name" class="form-label">Full Name</label>
                                     <input type="text" id="name" class="form-control" placeholder="John Doe" required>
@@ -770,12 +723,6 @@
                 const successOverlay = document.getElementById('successOverlay');
                 const submitBtn = joinForm.querySelector('button[type="submit"]');
 
-                const requestedCourse = new URLSearchParams(window.location.search).get('course');
-                const courseSelect = document.getElementById('course');
-                if (requestedCourse && courseSelect.querySelector(`option[value="${CSS.escape(requestedCourse)}"]`)) {
-                    courseSelect.value = requestedCourse;
-                }
-
                 if (joinForm) {
                     joinForm.addEventListener('submit', async (e) => {
                         e.preventDefault();
@@ -785,7 +732,6 @@
                         submitBtn.disabled = true;
 
                         const formData = {
-                            course: courseSelect.options[courseSelect.selectedIndex].text,
                             name: document.getElementById('name').value,
                             email: document.getElementById('email').value,
                             phone: document.getElementById('phone').value,
@@ -832,17 +778,12 @@
                     </a>
                     <p class="text-sm text-gray-400">Professional option selling mentorship for serious traders looking
                         for consistent income.</p>
-                    <div class="social-icons">
-                        <a href="https://t.me/ProOptionSeller1689" target="_blank" rel="noopener" class="si-telegram" aria-label="Telegram" title="Telegram"><i class='bx bxl-telegram'></i></a>
-                        <a href="https://x.com/Neelkanth1689" target="_blank" rel="noopener" class="si-x" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-                        <a href="https://www.linkedin.com/in/nilkntheshwar-kharwane-480598351/" target="_blank" rel="noopener" class="si-linkedin" aria-label="LinkedIn" title="LinkedIn"><i class='bx bxl-linkedin'></i></a>
-                    </div>
                 </div>
                 <div class="footer-links">
                     <h4>Quick Links</h4>
-                    <a href="/">Home</a>
+                    <a href="index.html#challenge">The Challenge</a>
                     <a href="index.html#about">Philosophy</a>
-                    <a href="index.html#courses">Courses</a>
+                    <a href="index.html#plans">Pricing</a>
                     <a href="clients.html">Our Students</a>
                     <a href="index.html#faq">FAQ</a>
                     <a href="about.html">About</a>
@@ -851,9 +792,6 @@
                     <h4>Contact Us</h4>
                     <p><i class='bx bx-phone'></i> +91 9172 568 611</p>
                     <p><i class='bx bx-phone'></i> +91 7219 152 027</p>
-                    <p><a href="https://t.me/ProOptionSeller1689" target="_blank" rel="noopener"><i class='bx bxl-telegram'></i> @ProOptionSeller1689</a></p>
-                    <p><a href="https://x.com/Neelkanth1689" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> @Neelkanth1689</a></p>
-                    <p><a href="https://www.linkedin.com/in/nilkntheshwar-kharwane-480598351/" target="_blank" rel="noopener"><i class='bx bxl-linkedin-square'></i> Neelkanth Kharwane</a></p>
                 </div>
             </div>
 
@@ -867,12 +805,12 @@
             </div>
 
             <div class="copyright">
-                <p>&copy; <span class="current-year">2026</span> Pro Options Selling. All Rights Reserved.</p>
+                <p>&copy; 2024 Pro Options Selling. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
 
-    <script src="script.js?v=10"></script>
+    <script src="script.js?v=2"></script>
 </body>
 
 </html>

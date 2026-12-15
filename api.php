@@ -127,7 +127,7 @@ function handleSendRoadmap($data) {
             <p><strong>Intent:</strong> ' . htmlspecialchars($interest) . '</p>
         </div>
         <p>Our team has noted your profile. If you\'re serious about taking the next step towards consistent income, connect with us on Telegram or directly reply to this email.</p>
-        <a href="https://t.me/ProOptionSeller1689" class="btn">Message Us on Telegram</a>';
+        <a href="https://t.me/ProOptionSeller24" class="btn">Message Us on Telegram</a>';
 
     try {
         // 1. Email to User
@@ -162,16 +162,6 @@ function handleApplyMentorship($data) {
     $experience = isset($data['experience']) ? $data['experience'] : 'N/A';
     $capital    = isset($data['capital']) ? $data['capital'] : 'N/A';
 
-    // Only accept the course names offered on the form (the value also goes into the email subject)
-    $courses = [
-        'Stock Market Basics Course',
-        'Intraday Option Selling Course',
-        'Positional Option Selling Course',
-        'Not sure yet, help me choose',
-    ];
-    $course = (isset($data['course']) && in_array($data['course'], $courses, true)) ? $data['course'] : 'Not specified';
-    $appliedFor = in_array($course, array_slice($courses, 0, 3), true) ? $course : 'Pro Options Selling Mentorship';
-
     if (empty($email) || empty($phone)) {
         echo json_encode(['success' => false, 'message' => 'Email and Phone are required.']);
         return;
@@ -179,10 +169,9 @@ function handleApplyMentorship($data) {
 
     $content = '
         <p>Hi ' . htmlspecialchars($name) . ',</p>
-        <p>Congratulations on taking the first step towards professional trading. Your application for the <strong>' . htmlspecialchars($appliedFor) . '</strong> has been received successfully.</p>
+        <p>Congratulations on taking the first step towards professional trading. Your application for the <strong>Pro Options Selling Mentorship</strong> has been received successfully.</p>
         <p>Here is a summary of the details you submitted:</p>
         <div class="details-box">
-            <p><strong>Course:</strong> ' . htmlspecialchars($course) . '</p>
             <p><strong>Participant:</strong> ' . htmlspecialchars($name) . '</p>
             <p><strong>WhatsApp:</strong> ' . htmlspecialchars($phone) . '</p>
             <p><strong>Experience:</strong> ' . htmlspecialchars($experience) . '</p>
@@ -190,22 +179,22 @@ function handleApplyMentorship($data) {
         </div>
         <p>Our team is reviewing your application against our strict onboarding criteria to ensure this mentorship is the right fit for your capital and mindset. One of our Senior Traders will reach out to you on WhatsApp within the next 24 hours.</p>
         <p>In the meantime, join our live Telegram community to see our daily trade logic and verified client reports.</p>
-        <a href="https://t.me/ProOptionSeller1689" class="btn">Join Telegram Community</a>';
+        <a href="https://t.me/ProOptionSeller24" class="btn">Join Telegram Community</a>';
 
     try {
         // 1. Email to User
         $mail = createMailer();
         $mail->addAddress($email, $name);
-        $mail->Subject = 'Application Received: ' . $appliedFor;
+        $mail->Subject = 'Application Received: Pro Options Mentorship';
         $mail->Body    = buildEmailTemplate('Application Received', $content);
         $mail->send();
 
         // 2. Email to Admin
         $admin = createMailer();
         $admin->addAddress(SMTP_USER);
-        $admin->Subject = 'New Application (' . $course . '): ' . $name;
+        $admin->Subject = 'New Mentorship Application: ' . $name;
         $admin->isHTML(false);
-        $admin->Body = "A new user has submitted an application!\n\nDetails:\n- Course: $course\n- Name: $name\n- Email: $email\n- Phone: $phone\n- Experience: $experience\n- Capital: $capital\n\nAction Required: Reach out to them on WhatsApp at $phone.";
+        $admin->Body = "A new user has submitted a Mentorship Application!\n\nDetails:\n- Name: $name\n- Email: $email\n- Phone: $phone\n- Experience: $experience\n- Capital: $capital\n\nAction Required: Reach out to them on WhatsApp at $phone.";
         $admin->send();
 
         echo json_encode(['success' => true, 'message' => 'Application submitted successfully!']);
